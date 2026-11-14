@@ -76,5 +76,10 @@ public class Appointment {
     public void Appointment_Info(){
         System.out.println("Appointment Date: "+ this.Date + " Subject: " + this.Subject);
     }
+    public boolean conflictsWith(Appointment other) {
+        //Remember to convert Double to string for time
+        return this.Date.equalsIgnoreCase(other.Date)
+                && Double.compare(this.Time, other.Time) == 0;
+    }
 }
 
