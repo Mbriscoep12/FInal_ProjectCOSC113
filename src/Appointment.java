@@ -45,9 +45,6 @@ public class Appointment {
             default:
                 System.out.println("Subject doesn't work");
         }
-        //Checking for conflicting Appointments
-
-
     }
 
     //Getters and Setters
