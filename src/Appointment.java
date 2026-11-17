@@ -74,12 +74,12 @@ public class Appointment {
 
     //Displays appointment information
     public void Appointment_Info(){
-        System.out.println("Appointment Date: "+ this.Date + " Subject: " + this.Subject);
+        System.out.println("Appointment Date: "+ getDate() + " Subject: " + getSubject() + "Time"+ getTime());
     }
     public boolean conflictsWith(Appointment other) {
         //Remember to convert Double to string for time
-        return this.Date.equalsIgnoreCase(other.Date)
-                && Double.compare(this.Time, other.Time) == 0;
+        return getDate().equalsIgnoreCase(other.getDate())
+                && Double.compare(getTime(), other.getTime()) == 0;
     }
 }
 
