@@ -8,6 +8,17 @@ public class Main {
         ArrayList<Appointment> appointments = new ArrayList<>();
         //Account list
         ArrayList<Account> AccountList = new ArrayList<>();
+        //Default Users
+        Account NewAccount1 = new Admin("admin","1234","John","Admin","Admin");
+        Account NewAccount2 = new Academic_Support_Coordinator("Support","2222","Joe", "Supports", "Support Coordinator");
+        Account NewAccount3 = new Tutor("Tutor","3333","Titi", "Detutor","Tutor");
+        Account NewAccount4 = new Student("Student","4444","Jane","Doe", "Student");
+
+        AccountList.add(NewAccount1);
+        AccountList.add(NewAccount2);
+        AccountList.add(NewAccount3);
+        AccountList.add(NewAccount4);
+        Login(AccountList);
 
 //        Set_Appointments(appointments);
 
@@ -56,6 +67,7 @@ public class Main {
         }
 
     }
+
     public static void Create_Account(ArrayList<Account> AccountList){
         Scanner sc = new Scanner(System.in);
 
@@ -85,10 +97,10 @@ public class Main {
                 System.out.println("New Academic_Support_Coordinator Account created");
             case "Tutor":
                 Account NewAccountTutor = new Tutor(name,LastName,UserName,Password,Role);
-                System.out.println("New Account created");
+                System.out.println("New Tutor Account created");
             case "Student":
                 Account NewAccountStudent = new Student(name,LastName,UserName,Password,Role);
-                System.out.println("New Account created");
+                System.out.println("New Student Account created");
             default:
                 System.out.println("Invalid role.");
         }
@@ -113,15 +125,31 @@ public class Main {
 
 
     }
-//    public static void Login(){
-//        Scanner sc = new Scanner(System.in);
-//
-//        System.out.println("Enter Username: ");
-//        String Username = sc.nextLine();
-//
-//        System.out.println("Enter Password");
-//        String Password = sc.nextLine();
-//
-//        if()
-//    }
+    //Login System
+    public static void Login(ArrayList<Account> AccountList){
+        Scanner sc = new Scanner(System.in);
+        Account LoggedIn = null;
+
+        System.out.println("Enter Username: ");
+        String Username = sc.nextLine();
+
+        System.out.println("Enter Password");
+        String Password = sc.nextLine();
+
+        //Checks if password or username is correct
+        for (Account account: AccountList){
+            if(account.getUsername().equals(Username)){
+                if(account.getPassword().equals(Password)){
+                    LoggedIn = account;
+                }
+            }
+        }
+        if (LoggedIn != null){
+            System.out.println("User successfully signed in: "+ LoggedIn.getUsername());
+        }
+        else{
+            System.out.println("Invalid combo.");
+        }
+
+    }
 }
