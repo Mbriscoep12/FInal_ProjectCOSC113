@@ -52,7 +52,9 @@ public class Account {
         setLastname(Lastname);
     }
 
-    public  void ChangeUserChangePass(){
+
+
+    public void ChangeUserChangePass(){
         //Changes Username and Password
     }
 

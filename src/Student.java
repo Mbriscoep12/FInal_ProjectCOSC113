@@ -2,8 +2,9 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 //Students should only be able to set appointments and leave comments on appointments
-public class Student extends Account implements Create_Appointment{
-    private String Role;
+public class Student extends Account{
+    private String Role = "Student";
+    ArrayList<Appointment> appointments;
 
     Student(String username, String password, String Name, String Lastname, String Role) {
         super(username, password, Name, Lastname);
@@ -27,7 +28,6 @@ public class Student extends Account implements Create_Appointment{
             if (subject.equalsIgnoreCase("quit")) {
                 break;
             }
-
             System.out.println("Enter Day of the week: ");
             String dayOfTheWeek = sc.next();
 
@@ -56,6 +56,8 @@ public class Student extends Account implements Create_Appointment{
         }
 
     }
+
+    public void AppointmentCreationWithTutor(ArrayList<Appointment> SetAppointments)
 
     @Override
     public void AppointmentInfo() {

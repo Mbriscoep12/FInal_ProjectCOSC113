@@ -6,20 +6,24 @@ public class Main {
     public static void main(String[] args){
         //Saves Appointments
         ArrayList<Appointment> appointments = new ArrayList<>();
+
         //Account list
         ArrayList<Account> AccountList = new ArrayList<>();
+        ArrayList<Account> TutorList = new ArrayList<>();
+        ArrayList<Account> StudentList = new ArrayList<>();
+
         //Default Users
         Account NewAccount1 = new Admin("admin","1234","John","Admin","Admin");
         Account NewAccount2 = new Academic_Support_Coordinator("Support","2222","Joe", "Supports", "Support Coordinator");
         Account NewAccount3 = new Tutor("Tutor","3333","Titi", "Detutor","Tutor");
         Account NewAccount4 = new Student("Student","4444","Jane","Doe", "Student");
-
         AccountList.add(NewAccount1);
         AccountList.add(NewAccount2);
         AccountList.add(NewAccount3);
         AccountList.add(NewAccount4);
 
-        Account.Create_Account(AccountList);
+        //Account Creation Test
+        Admin.Create_Account(AccountList);
         Login(AccountList);
 
 //        Set_Appointments(appointments);
@@ -27,6 +31,7 @@ public class Main {
 //        Create_Account(AccountList);
 //        AccountList[0].Display_Account();
     }
+    //Used by Admin, Tutor, Student, and Support Coordinator
     public static void Set_Appointments(ArrayList<Appointment> SetAppointments){
         Scanner sc = new Scanner(System.in);
         //Inputs for appointments
@@ -36,12 +41,13 @@ public class Main {
             if (subject.equalsIgnoreCase("quit")) {
                 break;
             }
-
             System.out.println("Enter Day of the week: ");
             String dayOfTheWeek = sc.next();
 
             System.out.println("Enter Time: ");
             double time = sc.nextDouble();
+
+
 
             Appointment newAppointment = new Appointment(dayOfTheWeek, subject, time);
 
@@ -72,6 +78,7 @@ public class Main {
 
     //Login System
     public static void Login(ArrayList<Account> AccountList){
+        //Inputs
         Scanner sc = new Scanner(System.in);
         Account LoggedIn = null;
 

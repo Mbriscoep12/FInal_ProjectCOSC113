@@ -1,7 +1,7 @@
 import java.util.*;
 //Admin should have full Account control
 public class Admin extends Account{
-    private String Role;
+    private String Role = "Admin";
     //Admin Account Creation
     Admin(String username, String password, String Name, String Lastname, String Role) {
         super(username, password, Name, Lastname);
@@ -69,6 +69,33 @@ public class Admin extends Account{
             System.out.println("List ends here");
             Create_Account(AccountList);
         }
+    }
 
+    public static void Delete_Account(ArrayList<Account> AccountList){
+        Scanner sc = new Scanner(System.in);
+        //Displays accounts and allows selection
+            for (int i =0;i<AccountList.size(); i++){
+                System.out.print(i+":");
+                AccountList.get(i).Display_Account();
+            }
+            System.out.println("Enter selection: ");
+            int select = sc.nextInt();
+            AccountList.remove(select);
+    }
+
+    public static void Change_password(ArrayList<Account> AccountList){
+        Scanner sc = new Scanner(System.in);
+        //Displays accounts and allows selection
+        for (int i =0;i<AccountList.size(); i++){
+            System.out.print(i+":");
+            AccountList.get(i).Display_Account();
+        }
+        System.out.println("Enter selection: ");
+        int select = sc.nextInt();
+        System.out.println("Enter new password:");
+        String NewPassword = sc.nextLine();
+        AccountList.get(select).setPassword(NewPassword);
+        System.out.println("New password has been updated.");
+        AccountList.get(select).Display_Account();
     }
 }
