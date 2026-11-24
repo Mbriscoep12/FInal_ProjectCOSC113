@@ -1,6 +1,6 @@
 import java.util.*;
 //Admin should have full Account control
-public class Admin extends Account{
+public class Admin extends Account implements Menus{
     private String Role = "Admin";
     //Admin Account Creation
     Admin(String username, String password, String Name, String Lastname, String Role) {
@@ -97,5 +97,10 @@ public class Admin extends Account{
         AccountList.get(select).setPassword(NewPassword);
         System.out.println("New password has been updated.");
         AccountList.get(select).Display_Account();
+    }
+
+    @Override
+    public void MainMenu() {
+
     }
 }

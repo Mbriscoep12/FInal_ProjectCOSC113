@@ -2,9 +2,10 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 //Students should only be able to set appointments and leave comments on appointments
-public class Student extends Account{
+public class Student extends Account implements Menus{
     private String Role = "Student";
-    ArrayList<Appointment> appointments;
+    ArrayList<Appointment> Appointments;
+
 
     Student(String username, String password, String Name, String Lastname, String Role) {
         super(username, password, Name, Lastname);
@@ -20,6 +21,7 @@ public class Student extends Account{
 
 
     @Override
+    //Might be deleted
     public void AppointmentCreation(ArrayList<Appointment> SetAppointments) {
         Scanner sc = new Scanner(System.in);
         while(true){
@@ -57,10 +59,33 @@ public class Student extends Account{
 
     }
 
-    public void AppointmentCreationWithTutor(ArrayList<Appointment> SetAppointments)
+
+    //Makes Appointments for tutor and student
+    public void CreateAppointment(Student student, Double time, String subject, String Day, Tutor tutor) {
+        Appointment newAppointment = new Appointment(Day,subject, time, tutor, this);
+        boolean conflict = false;
+        for (Appointment existing : Appointments) {
+            if (existing.conflictsWith(newAppointment)) {
+                conflict = true;
+                break;
+            }
+        }
+        if (conflict) {
+            System.out.println("Appointment wasn't made (time slot already taken).");
+        } else {
+            //Adds to tutor and Student
+            Appointments.add(newAppointment);
+
+            System.out.println(Appointments.size() == 1
+                    ? "First appointment made."
+                    : "Appointment has been set.");
+        }
+
+    }
 
     @Override
-    public void AppointmentInfo() {
+    public void MainMenu() {
 
     }
 }
+

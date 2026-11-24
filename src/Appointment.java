@@ -12,10 +12,10 @@ public class Appointment{
     private String student;
 
     //Making Appointments
-    Appointment(String Date, String subject, Double time, String Tutor, String Comment, String student){
-
+    Appointment(String Date, String subject, Double time, Tutor Tutor, Student student){
         //Setting Appointment dates
         setDate(Date);
+
     }
 
     //Getters and Setters
@@ -69,24 +69,10 @@ public class Appointment{
             System.out.println("Enter Time: ");
             double time = sc.nextDouble();
 
-            Appointment newAppointment = new Appointment(dayOfTheWeek, subject, time);
+
 
             // Check for conflicts against every existing appointment
-            boolean conflict = false;
-            for (Appointment existing : SetAppointments) {
-                if (existing.conflictsWith(newAppointment)) {
-                    conflict = true;
-                    break;
-                }
-            }
-            if (conflict) {
-                System.out.println("Appointment wasn't made (time slot already taken).");
-            } else {
-                SetAppointments.add(newAppointment);
-                System.out.println(SetAppointments.size() == 1
-                        ? "First appointment made."
-                        : "Appointment has been set.");
-            }
+
         }
 
 

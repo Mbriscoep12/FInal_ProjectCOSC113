@@ -2,7 +2,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 //Should be able to register qualified tutors
-public class Academic_Support_Coordinator extends Account{
+public class Academic_Support_Coordinator extends Account implements Menus{
     private String Role = "Support Coordinator";
 
     Academic_Support_Coordinator(String username, String password, String Name, String Lastname, String Role) {
@@ -50,4 +50,8 @@ public class Academic_Support_Coordinator extends Account{
             AccountList.add(NewAccountTutor);
     }
 
+    @Override
+    public void MainMenu() {
+
+    }
 }

@@ -2,7 +2,7 @@ import java.util.*;
 import java.util.Arrays;
 import java.util.ArrayList;
 
-public class Main {
+public class Main{
     public static void main(String[] args){
         //Saves Appointments
         ArrayList<Appointment> appointments = new ArrayList<>();
@@ -49,7 +49,7 @@ public class Main {
 
 
 
-            Appointment newAppointment = new Appointment(dayOfTheWeek, subject, time);
+//            Appointment newAppointment = new Appointment(dayOfTheWeek, subject, time);
 
             // Check for conflicts against every existing appointment
             boolean conflict = false;
@@ -98,10 +98,13 @@ public class Main {
         }
         if (LoggedIn != null){
             System.out.println("User successfully signed in: "+ LoggedIn.getUsername());
+
         }
         else{
             System.out.println("Invalid combo.");
         }
 
     }
+
+
 }
