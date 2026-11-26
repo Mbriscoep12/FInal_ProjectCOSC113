@@ -53,28 +53,29 @@ public class Appointment{
         return getDate().equalsIgnoreCase(other.getDate())
                 && Double.compare(getTime(), other.getTime()) == 0;
     }
-
-    public void AppointmentCreation(ArrayList<Appointment> SetAppointments, ArrayList<Account> AccountList) {
-        Scanner sc = new Scanner(System.in);
-        //Inputs for appointments
-        while(true){
-            System.out.println("Enter Subject (or 'quit' to exit): ");
-            String subject = sc.next();
-            if (subject.equalsIgnoreCase("quit")) {
-                break;
-            }
-            System.out.println("Enter Day of the week: ");
-            String dayOfTheWeek = sc.next();
-
-            System.out.println("Enter Time: ");
-            double time = sc.nextDouble();
-
-
-
-            // Check for conflicts against every existing appointment
-
-        }
-
-
 }
+
+//    public void AppointmentCreation(ArrayList<Appointment> SetAppointments, ArrayList<Account> AccountList) {
+//        Scanner sc = new Scanner(System.in);
+//        //Inputs for appointments
+//        while(true){
+//            System.out.println("Enter Subject (or 'quit' to exit): ");
+//            String subject = sc.next();
+//            if (subject.equalsIgnoreCase("quit")) {
+//                break;
+//            }
+//            System.out.println("Enter Day of the week: ");
+//            String dayOfTheWeek = sc.next();
+//
+//            System.out.println("Enter Time: ");
+//            double time = sc.nextDouble();
+//
+//
+//
+//            // Check for conflicts against every existing appointment
+//
+//        }
+//
+//
+//}
 

@@ -8,14 +8,14 @@ public class Tutor extends Account implements Menus{
     ArrayList<Appointment> Appointments;
 
     //Tutor with subject
-    Tutor(String username, String password, String Name, String Lastname, String Role, String subject) {
+    Tutor(String username, String password, String Name, String Lastname, String subject) {
         super(username, password, Name, Lastname);
         setRole(Role);
         setSubject(subject);
     }
 
     //Tutor without subject
-    Tutor(String username, String password, String Name, String Lastname, String Role) {
+    Tutor(String username, String password, String Name, String Lastname) {
         super(username, password, Name, Lastname);
         setRole(Role);
     }
@@ -35,9 +35,30 @@ public class Tutor extends Account implements Menus{
     }
 
     //Makes Appointments for tutor and student
-    public void CreateAppointment(Student student, Double time, String subject, String Day, Tutor tutor) {
+    public void CreateAppointment(Tutor tutor,ArrayList<Account> AccountList) {
+        Scanner sc = new Scanner(System.in);
 
-        Appointment newAppointment = new Appointment(Day,subject, time, this, student);
+        String Day, subject;
+        System.out.println("Enter Day: ");
+        Day = sc.nextLine();
+
+        System.out.println("Enter Subject: ");
+        subject = sc.nextLine();
+
+        System.out.println("Enter Time: ");
+        Double time = sc.nextDouble();
+
+        System.out.println("Enter Student name: ");
+        String student = sc.nextLine();
+
+        Student SelectedStudent = null;
+        for(Account students: AccountList){
+            if (students instanceof Student && students.getName().equals(student)){
+                SelectedStudent = (Student) students;
+                break;
+            }
+        }
+        Appointment newAppointment = new Appointment(Day,subject, time, this, SelectedStudent);
         boolean conflict = false;
         for (Appointment existing : Appointments) {
             if (existing.conflictsWith(newAppointment)) {
@@ -48,9 +69,14 @@ public class Tutor extends Account implements Menus{
         if (conflict) {
             System.out.println("Appointment wasn't made (time slot already taken).");
         } else {
+
             //Adds to tutor and Student
             Appointments.add(newAppointment);
-
+            try {
+                SelectedStudent.Appointments.add(newAppointment);
+            }catch(NullPointerException e){
+                System.out.println("Null pointer exception detected.");
+            }
             System.out.println(Appointments.size() == 1
                     ? "First appointment made."
                     : "Appointment has been set.");

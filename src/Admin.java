@@ -3,9 +3,8 @@ import java.util.*;
 public class Admin extends Account implements Menus{
     private String Role = "Admin";
     //Admin Account Creation
-    Admin(String username, String password, String Name, String Lastname, String Role) {
+    Admin(String username, String password, String Name, String Lastname) {
         super(username, password, Name, Lastname);
-        setRole(Role);
     }
 
     public String getRole() {

@@ -84,12 +84,12 @@ public class Account {
         //New Account Creation (Make sure this is only accessible to Admin)
         switch (Role){
             case "Admin":
-                Account NewAccountAD = new Admin(UserName,LastName,name,Password,Role);
+                Account NewAccountAD = new Admin(UserName,LastName,name,Password);
                 System.out.println("New Admin Account created");
                 AccountList.add(NewAccountAD);
                 break;
             case "Support Coordinator":
-                Account NewAccountASC = new Academic_Support_Coordinator(name,LastName,UserName,Password,Role);
+                Account NewAccountASC = new Academic_Support_Coordinator(name,LastName,UserName,Password);
                 System.out.println("New Academic_Support_Coordinator Account created");
                 AccountList.add(NewAccountASC);
                 break;
@@ -99,7 +99,7 @@ public class Account {
                 AccountList.add(NewAccountTutor);
                 break;
             case "Student":
-                Account NewAccountStudent = new Student(name,LastName,UserName,Password,Role);
+                Account NewAccountStudent = new Student(name,LastName,UserName,Password);
                 System.out.println("New Student Account created");
                 AccountList.add(NewAccountStudent);
                 break;
