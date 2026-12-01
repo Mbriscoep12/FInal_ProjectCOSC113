@@ -2,7 +2,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 //Should be able to register qualified tutors
-public class Academic_Support_Coordinator extends Account implements Menus{
+public class Academic_Support_Coordinator extends Account {
     private String Role = "Support Coordinator";
 
     Academic_Support_Coordinator(String username, String password, String Name, String Lastname) {
@@ -80,25 +80,23 @@ public class Academic_Support_Coordinator extends Account implements Menus{
         }
     }
 
-    @Override
-    public void MainMenu() {
+
+    public void MainMenu(ArrayList<Account> AccountList, ArrayList<Appointment> Appointments) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter Choice: ");
+
+        int choice = sc.nextInt();
+
+        switch (choice){
+            case 1:
+                this.AppointmentCreation(AccountList,Appointments);
+            case 2:
+                Account.Tutor_Request(AccountList);
+        }
 
     }
-    public void Tutor_Request(String subject, double gpa, String name, String LastName, ArrayList<Account> AccountList){
-        Scanner sc = new Scanner(System.in);
-        //Checks if they qualify
-        if(gpa < 3.0){
-            System.out.println("Request Denied.");
-        }
-        else
-            System.out.println("Enter Username: ");
-        String UserName = sc.nextLine();
-        System.out.println("Enter Password: ");
-        String Password = sc.nextLine();
-        Account NewAccountTutor = new Tutor(name,LastName,UserName,Password,subject);
-        System.out.println("Account created.");
-        AccountList.add(NewAccountTutor);
-    }
+
+
 
 }
 

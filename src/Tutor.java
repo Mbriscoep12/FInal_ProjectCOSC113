@@ -2,7 +2,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 //Tutors should be able to list their subjects, availability, decline and accept appointments
-public class Tutor extends Account implements Menus{
+public class Tutor extends Account  {
     private String Role= "Tutor";
     private String subject;
     ArrayList<Appointment> Appointments;
@@ -84,8 +84,17 @@ public class Tutor extends Account implements Menus{
 
     }
 
-    @Override
-    public void MainMenu() {
+    public void MainMenu(ArrayList<Account> AccountList) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Select menu: ");
+        int choice = sc.nextInt();
+
+        switch (choice){
+            case 1:
+                CreateAppointment(this,AccountList);
+        }
+
 
     }
 }

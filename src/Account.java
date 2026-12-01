@@ -124,5 +124,62 @@ public class Account {
         }
 
     }
+    public static void Delete_Account(ArrayList<Account> AccountList){
+        Scanner sc = new Scanner(System.in);
+        //Displays accounts and allows selection
+        for (int i =0;i<AccountList.size(); i++){
+            System.out.print(i+":");
+            AccountList.get(i).Display_Account();
+        }
+        System.out.println("Enter selection: ");
+        int select = sc.nextInt();
+        AccountList.remove(select);
+    }
+
+    public static void Change_password(ArrayList<Account> AccountList){
+        Scanner sc = new Scanner(System.in);
+        //Displays accounts and allows selection
+        for (int i =0;i<AccountList.size(); i++){
+            System.out.print(i+":");
+            AccountList.get(i).Display_Account();
+        }
+        System.out.println("Enter selection: ");
+        int select = sc.nextInt();
+        System.out.println("Enter new password:");
+        String NewPassword = sc.nextLine();
+        AccountList.get(select).setPassword(NewPassword);
+        System.out.println("New password has been updated.");
+        AccountList.get(select).Display_Account();
+    }
+
+    public static void Tutor_Request( ArrayList<Account> AccountList){
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter GPA: ");
+        double GPA = sc.nextDouble();
+
+        System.out.println("Enter First Name: ");
+        String Fname = sc.nextLine();
+
+        System.out.println("Enter Last Name: ");
+        String Lname = sc.nextLine();
+
+        System.out.println("Enter Subject: ");
+        String subject = sc.nextLine();
+
+        //Checks if they qualify
+        if(GPA < 3.0){
+            System.out.println("Request Denied.");
+        }
+        else
+            System.out.println("Enter Username: ");
+        String UserName = sc.nextLine();
+
+        System.out.println("Enter Password: ");
+        String Password = sc.nextLine();
+        //Creates new object
+        Account NewAccountTutor = new Tutor(Fname,Lname,UserName,Password,subject);
+        System.out.println("Account created.");
+        AccountList.add(NewAccountTutor);
+    }
 
 }

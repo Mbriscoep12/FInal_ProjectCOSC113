@@ -2,7 +2,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 //Students should only be able to set appointments and leave comments on appointments
-public class Student extends Account implements Menus{
+public class Student extends Account{
     private String Role = "Student";
     ArrayList<Appointment> Appointments;
 
@@ -108,9 +108,17 @@ public class Student extends Account implements Menus{
         }
     }
 
-    @Override
-    public void MainMenu() {
 
+    public void MainMenu(ArrayList<Account> AccountList) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Select menu: ");
+        int choice = sc.nextInt();
+
+        switch (choice){
+            case 1:
+                CreateAppointment(this,AccountList);
+        }
     }
 }
 

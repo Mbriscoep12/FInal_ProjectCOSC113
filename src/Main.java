@@ -99,6 +99,7 @@ public class Main{
         if (LoggedIn != null){
             System.out.println("User successfully signed in: "+ LoggedIn.getUsername());
 
+
         }
         else{
             System.out.println("Invalid combo.");
