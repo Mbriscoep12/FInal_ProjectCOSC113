@@ -1,21 +1,19 @@
-import jdk.jfr.DataAmount;
-
-import java.util.ArrayList;
-import java.util.Scanner;
-
 public class Appointment{
     private String Date;
     private String Subject;
-    private Double Time;
-    private String Tutor;
-    private String Comment;
-    private String student;
+    private String Time;
+    private Tutor tutor;
+    private String Comment = "";
+    private Student student;
 
     //Making Appointments
-    Appointment(String Date, String subject, Double time, Tutor Tutor, Student student){
-        //Setting Appointment dates
+    Appointment(String Date, String subject, String time, Tutor Tutor, Student student){
+        //Setting Appointment values
         setDate(Date);
-
+        setSubject(subject);
+        setTime(time);
+        this.tutor = Tutor;
+        this.student = student;
     }
 
     //Getters and Setters
@@ -35,47 +33,40 @@ public class Appointment{
         Subject = subject;
     }
 
-    public Double getTime() {
+    public String getTime() {
         return Time;
     }
 
-    public void setTime(Double time) {
+    public void setTime(String time) {
         Time = time;
     }
 
-    //Displays appointment information
-    public void Appointment_Info(){
-        System.out.println("Appointment Date: "+ getDate() + " Subject: " + getSubject() + "Time"+ getTime());
+    public Tutor getTutor() {
+        return tutor;
+    }
+
+    public Student getStudent() {
+        return student;
+    }
+
+    public String getComment() {
+        return Comment;
+    }
+
+    public void setComment(String comment) {
+        Comment = comment;
+    }
+
+    //Returns appointment information as text (used by Appointment_Info and the GUI)
+    public String Appointment_Details(){
+        String TutorName = (tutor == null) ? "None" : tutor.getName();
+        String StudentName = (student == null) ? "None" : student.getName();
+        return "Appointment Date: "+ getDate() + " Subject: " + getSubject() + " Time: "+ getTime()
+                + " Tutor: " + TutorName + " Student: " + StudentName + " Comment: " + getComment();
     }
 
     public boolean conflictsWith(Appointment other) {
-        //Remember to convert Double to string for time
         return getDate().equalsIgnoreCase(other.getDate())
-                && Double.compare(getTime(), other.getTime()) == 0;
+                && CharSequence.compare(getTime(), other.getTime()) == 0;
     }
 }
-
-//    public void AppointmentCreation(ArrayList<Appointment> SetAppointments, ArrayList<Account> AccountList) {
-//        Scanner sc = new Scanner(System.in);
-//        //Inputs for appointments
-//        while(true){
-//            System.out.println("Enter Subject (or 'quit' to exit): ");
-//            String subject = sc.next();
-//            if (subject.equalsIgnoreCase("quit")) {
-//                break;
-//            }
-//            System.out.println("Enter Day of the week: ");
-//            String dayOfTheWeek = sc.next();
-//
-//            System.out.println("Enter Time: ");
-//            double time = sc.nextDouble();
-//
-//
-//
-//            // Check for conflicts against every existing appointment
-//
-//        }
-//
-//
-//}
-
